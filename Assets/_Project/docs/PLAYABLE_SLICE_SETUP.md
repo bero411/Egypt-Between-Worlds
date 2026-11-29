@@ -5,12 +5,13 @@ This guide describes how to assemble the first Unity test scene after the projec
 ## Target
 
 A small test block in the fictional coastal city of Marsa Bay. The first scene is a systems test, not yet the full city:
-- A controllable player
-- First-person and third-person camera roots
-- One drivable vehicle
-- Enter/exit interaction
-- A working day/night clock
-- One save slot
+- Controllable player with first-/third-person cameras
+- One drivable vehicle with enter/exit
+- Interactable doorway and property purchase point
+- Prototype cash, job payout and objective sequence
+- Day/night clock and weather states
+- Basic pedestrian and traffic waypoint routes
+- Save/load of player position, world time and cash
 
 ## Project settings
 
@@ -37,7 +38,7 @@ Player
 │   └── ThirdPersonCameraRoot
 │       └── ThirdPersonCamera
 └── (CharacterController, PlayerController, PlayerLook,
-    PlayerInteractor, CameraModeSwitcher)
+    PlayerInteractor, CameraModeSwitcher, PlayerWallet)
 ```
 
 Recommended initial CharacterController values:
@@ -45,7 +46,7 @@ Recommended initial CharacterController values:
 - Radius: 0.35
 - Center: (0, 0.9, 0)
 
-Assign the CameraPivot to PlayerLook. Assign the active camera to PlayerInteractor. Put both camera roots under the player, then assign them to CameraModeSwitcher. The camera roots should be positioned separately: first-person at eye height, third-person several metres behind and slightly above the player.
+Assign CameraPivot to PlayerLook. Assign the active camera to PlayerInteractor. Put both camera roots under the player, then assign them to CameraModeSwitcher. The first-person camera should sit at eye height. Add ThirdPersonCameraFollow to the third-person camera root and assign Player as its target. The third-person camera root should not be parented under a rotating camera pivot; it should follow the player root independently.
 
 ## Vehicle hierarchy
 
@@ -59,7 +60,7 @@ Create a vehicle root with:
 - A child VehicleCameraRoot containing a camera
 - A child GroundCheck close to the underside
 
-Assign all references in VehicleSeat and ArcadeVehicleController. The vehicle's collider must not block the player interaction ray from reaching the VehicleSeat component; place the seat component on the collider's object or a parent.
+Assign all references in VehicleSeat and ArcadeVehicleController. The vehicle collider must not block the player interaction ray from reaching the VehicleSeat component; put VehicleSeat on the collider's object or a parent.
 
 Initial Rigidbody guidance:
 - Mass: around 1,200
@@ -67,29 +68,46 @@ Initial Rigidbody guidance:
 - Collision Detection: Continuous
 - Freeze rotation X and Z only if the vehicle tips too easily; avoid freezing Y
 
-The arcade controller is intentionally simple. It is a first driving prototype, not final vehicle simulation.
+The arcade controller is intentionally simple. It is a first driving prototype, not final vehicle simulation. Press E to enter and F to exit.
 
-## World and saving
+## World systems
 
 Create an empty object named WorldSystems:
 - Add WorldClock and assign a directional Light as Sun
-- Add SaveGameManager and assign Player and WorldClock
+- Add WeatherController and optionally assign a rain ParticleSystem and the same Sun
+- Add SaveGameManager and assign Player, WorldClock and PlayerWallet
+- Add PrototypeWorldHUD and assign the clock, player interactor, vehicle controller and wallet
+- Add MarsaBayBlockoutGenerator to an empty object and use its context menu to generate placeholder geometry
 
-Controls:
+## Economy and activities
+
+- Add PlayerWallet to Player.
+- Add PropertyPurchasePoint to an interactable property sign/door and set its price.
+- Add ObjectiveSequence to a job manager and author objective descriptions.
+- Add JobPayout to the job payout object and assign the sequence and wallet.
+- Add pedestrian waypoint transforms and assign them to PedestrianWaypointWalker.
+- Add traffic route waypoint transforms and assign them to TrafficWaypointVehicle.
+
+## Controls
+
 - WASD: walk / drive
 - Left Shift: run
 - Space: jump on foot / brake in vehicle
 - Mouse: look
 - V: first-/third-person mode
-- E: interact / enter vehicle
+- E: interact / enter vehicle / use doorway
+- F: exit vehicle
 - Escape: unlock mouse
 - F5: save
 - F9: load
 
 ## Important implementation notes
 
-- Vehicle entry disables the on-foot movement and look scripts, hides the player camera root, and enables the vehicle camera.
+- Vehicle entry disables on-foot movement and look, hides the player camera root, and enables the vehicle camera.
 - Vehicle exit requires an assigned ExitPoint.
-- Save data currently covers player position/yaw and world time only. It does not yet save vehicles, money, inventory, properties, mission state or NPC state.
-- Add a simple HUD in a later pass to display the interaction prompt, speed and clock.
-- Do not treat a successful script upload as proof of a working Unity build. Compile and test the assembled scene before calling this milestone playable.
+- Save data covers player position/yaw, world time and cash only. It does not yet save vehicles, property ownership, job state, inventory or NPC state.
+- Traffic vehicles do not avoid obstacles or obey traffic signals.
+- Pedestrians follow authored waypoints and do not avoid each other.
+- BuildingDoor moves the player between two markers; it does not stream interior scenes.
+- The procedural city generator uses primitive placeholder blocks, not final art.
+- Compile and test every script in Unity before calling this milestone playable.
