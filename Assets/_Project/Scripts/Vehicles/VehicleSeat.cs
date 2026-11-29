@@ -20,12 +20,23 @@ namespace EgyptBetweenWorlds.Vehicles
         [Header("Player camera")]
         [SerializeField] private GameObject playerCameraRoot;
 
+        [Header("Controls")]
+        [SerializeField] private KeyCode exitVehicleKey = KeyCode.F;
+
         private GameObject currentDriver;
         private CharacterController characterController;
         private PlayerController playerController;
         private PlayerLook playerLook;
 
-        public string InteractionPrompt => currentDriver == null ? "Press E to enter vehicle" : string.Empty;
+        public string InteractionPrompt => currentDriver == null
+            ? "Press E to enter vehicle"
+            : (currentDriver != null ? "Press F to exit vehicle" : string.Empty);
+
+        private void Update()
+        {
+            if (currentDriver != null && Input.GetKeyDown(exitVehicleKey))
+                ExitVehicle();
+        }
 
         private void Awake()
         {
