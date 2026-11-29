@@ -9,12 +9,18 @@ Last repository implementation pass: 2026-11-29
 - [x] First-/third-person camera root switching
 - [x] Interaction interface and raycast interactor
 - [x] Initial arcade vehicle controller
-- [x] Enter/exit vehicle seat flow
+- [x] Enter/exit vehicle seat flow (E to enter, F to exit)
 - [x] Accelerated day/night clock
 - [x] Prototype JSON save/load for player transform and world time
 - [x] Procedural Marsa Bay city blockout generator (primitive placeholder geometry)
 - [x] Basic pedestrian waypoint walker
-- [x] Prototype HUD for clock, vehicle speed and interaction prompt
+- [x] Basic traffic waypoint vehicle
+- [x] Building doorway teleport interaction
+- [x] Objective sequence foundation
+- [x] Player wallet and transaction events
+- [x] Prototype property purchase point
+- [x] Prototype job payout terminal
+- [x] Prototype HUD for clock, cash, vehicle speed and interaction prompt
 - [x] First playable slice assembly guide
 
 ## Not yet delivered
@@ -26,7 +32,7 @@ Last repository implementation pass: 2026-11-29
 - [ ] Vehicle wheel visuals, suspension, damage and traffic AI
 - [ ] Character animations and pedestrian navigation/avoidance
 - [ ] Authored road network, modular buildings, interiors and detailed Marsa Bay environment
-- [ ] Shops, jobs, economy, properties and customisation
+- [ ] Shops, jobs, economy, properties and customisation beyond prototypes
 - [ ] Missions, dialogue, audio, weather and full save-state coverage
 - [ ] Performance profiling on the target PC
 - [ ] Build and playable release
