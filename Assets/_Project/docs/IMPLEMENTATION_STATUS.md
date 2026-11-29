@@ -12,6 +12,9 @@ Last repository implementation pass: 2026-11-29
 - [x] Enter/exit vehicle seat flow
 - [x] Accelerated day/night clock
 - [x] Prototype JSON save/load for player transform and world time
+- [x] Procedural Marsa Bay city blockout generator (primitive placeholder geometry)
+- [x] Basic pedestrian waypoint walker
+- [x] Prototype HUD for clock, vehicle speed and interaction prompt
 - [x] First playable slice assembly guide
 
 ## Not yet delivered
@@ -21,9 +24,8 @@ Last repository implementation pass: 2026-11-29
 - [ ] Compile and Play Mode test pass
 - [ ] Third-person camera follow and collision
 - [ ] Vehicle wheel visuals, suspension, damage and traffic AI
-- [ ] Character animations and interaction HUD
-- [ ] NPC schedules, pedestrian navigation and crowds
-- [ ] Road network, modular buildings and authored Marsa Bay environment
+- [ ] Character animations and pedestrian navigation/avoidance
+- [ ] Authored road network, modular buildings, interiors and detailed Marsa Bay environment
 - [ ] Shops, jobs, economy, properties and customisation
 - [ ] Missions, dialogue, audio, weather and full save-state coverage
 - [ ] Performance profiling on the target PC
