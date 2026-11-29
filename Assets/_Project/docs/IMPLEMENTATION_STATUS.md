@@ -11,7 +11,8 @@ Last repository implementation pass: 2026-11-29
 - [x] Initial arcade vehicle controller
 - [x] Enter/exit vehicle seat flow (E to enter, F to exit)
 - [x] Accelerated day/night clock
-- [x] Prototype JSON save/load for player transform and world time
+- [x] Prototype JSON save/load for player transform, world time and cash
+- [x] Prototype weather states (clear, overcast, fog, rain particle hook)
 - [x] Procedural Marsa Bay city blockout generator (primitive placeholder geometry)
 - [x] Basic pedestrian waypoint walker
 - [x] Basic traffic waypoint vehicle
@@ -33,7 +34,7 @@ Last repository implementation pass: 2026-11-29
 - [ ] Character animations and pedestrian navigation/avoidance
 - [ ] Authored road network, modular buildings, interiors and detailed Marsa Bay environment
 - [ ] Shops, jobs, economy, properties and customisation beyond prototypes
-- [ ] Missions, dialogue, audio, weather and full save-state coverage
+- [ ] Missions, dialogue, audio, weather transitions and full save-state coverage
 - [ ] Performance profiling on the target PC
 - [ ] Build and playable release
 
