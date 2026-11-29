@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace EgyptBetweenWorlds.CameraSystem
@@ -15,24 +16,35 @@ namespace EgyptBetweenWorlds.CameraSystem
         [SerializeField] private LayerMask obstructionLayers = ~0;
 
         private Vector3 positionVelocity;
+        private RaycastHit[] hitBuffer = new RaycastHit[16];
 
         private void LateUpdate()
         {
-            if (target == null)
-                return;
+            if (target == null) return;
 
             Vector3 focusPoint = target.position + target.TransformDirection(targetOffset);
             Vector3 desiredPosition = target.TransformPoint(cameraOffset);
             Vector3 fromFocus = desiredPosition - focusPoint;
             float desiredDistance = fromFocus.magnitude;
 
-            if (desiredDistance > 0.001f &&
-                Physics.SphereCast(focusPoint, collisionRadius, fromFocus.normalized,
-                    out RaycastHit hit, desiredDistance, obstructionLayers,
-                    QueryTriggerInteraction.Ignore))
+            if (desiredDistance > 0.001f)
             {
-                desiredPosition = focusPoint + fromFocus.normalized *
-                    Mathf.Max(0.1f, hit.distance - collisionPadding);
+                int hitCount = Physics.SphereCastNonAlloc(focusPoint, collisionRadius,
+                    fromFocus.normalized, hitBuffer, desiredDistance, obstructionLayers,
+                    QueryTriggerInteraction.Ignore);
+
+                Array.Sort(hitBuffer, 0, hitCount, RaycastHitDistanceComparer.Instance);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    Collider hitCollider = hitBuffer[i].collider;
+                    if (hitCollider == null || hitCollider.transform.IsChildOf(target) ||
+                        target.IsChildOf(hitCollider.transform))
+                        continue;
+
+                    desiredPosition = focusPoint + fromFocus.normalized *
+                        Mathf.Max(0.1f, hitBuffer[i].distance - collisionPadding);
+                    break;
+                }
             }
 
             transform.position = Vector3.SmoothDamp(transform.position, desiredPosition,
@@ -43,9 +55,12 @@ namespace EgyptBetweenWorlds.CameraSystem
                 1f - Mathf.Exp(-rotationSharpness * Time.deltaTime));
         }
 
-        public void SetTarget(Transform newTarget)
+        public void SetTarget(Transform newTarget) { target = newTarget; }
+
+        private sealed class RaycastHitDistanceComparer : System.Collections.Generic.IComparer<RaycastHit>
         {
-            target = newTarget;
+            public static readonly RaycastHitDistanceComparer Instance = new RaycastHitDistanceComparer();
+            public int Compare(RaycastHit a, RaycastHit b) { return a.distance.CompareTo(b.distance); }
         }
     }
 }
