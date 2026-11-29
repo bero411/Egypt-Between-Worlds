@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 using EgyptBetweenWorlds.World;
+using EgyptBetweenWorlds.Economy;
 
 namespace EgyptBetweenWorlds.Save
 {
@@ -20,10 +21,12 @@ namespace EgyptBetweenWorlds.Save
             public float playerYaw;
             public int day;
             public float hour;
+            public int cash;
         }
 
         [SerializeField] private Transform player;
         [SerializeField] private WorldClock worldClock;
+        [SerializeField] private PlayerWallet playerWallet;
         [SerializeField] private KeyCode saveKey = KeyCode.F5;
         [SerializeField] private KeyCode loadKey = KeyCode.F9;
 
@@ -53,7 +56,8 @@ namespace EgyptBetweenWorlds.Save
                 playerZ = player.position.z,
                 playerYaw = player.eulerAngles.y,
                 day = worldClock != null ? worldClock.Day : 1,
-                hour = worldClock != null ? worldClock.Hour : 8f
+                hour = worldClock != null ? worldClock.Hour : 8f,
+                cash = playerWallet != null ? playerWallet.Balance : 0
             };
 
             try
@@ -87,6 +91,9 @@ namespace EgyptBetweenWorlds.Save
 
                 if (worldClock != null)
                     worldClock.SetTime(data.day, data.hour);
+
+                if (playerWallet != null)
+                    playerWallet.SetBalance(data.cash);
 
                 Debug.Log("Game loaded.");
             }
