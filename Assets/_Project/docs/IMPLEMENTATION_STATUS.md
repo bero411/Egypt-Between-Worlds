@@ -7,6 +7,7 @@ Last repository implementation pass: 2026-11-29
 - [x] CharacterController player movement
 - [x] Mouse look
 - [x] First-/third-person camera root switching
+- [x] Third-person camera follow with obstruction sphere cast
 - [x] Interaction interface and raycast interactor
 - [x] Initial arcade vehicle controller
 - [x] Enter/exit vehicle seat flow (E to enter, F to exit)
@@ -29,7 +30,6 @@ Last repository implementation pass: 2026-11-29
 - [ ] Unity project settings and package lock verified in Unity
 - [ ] Actual Unity scene and prefab assets
 - [ ] Compile and Play Mode test pass
-- [ ] Third-person camera follow and collision
 - [ ] Vehicle wheel visuals, suspension, damage and traffic AI
 - [ ] Character animations and pedestrian navigation/avoidance
 - [ ] Authored road network, modular buildings, interiors and detailed Marsa Bay environment
